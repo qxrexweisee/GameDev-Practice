@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://o847wjx4bbq0"]
+
+[ext_resource type="Script" uid="uid://db7yitbu55ewb" path="res://scripts/MainMenu.cs" id="1_yqorp"]
+
+[node name="MainMenu" type="Control" unique_id=654444503]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yqorp")
+
+[node name="MenuButtons" type="VBoxContainer" parent="." unique_id=754478533]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 200.0
+offset_right = 700.0
+offset_bottom = 500.0
+theme_override_constants/separation = 15
+
+[node name="StartGame" type="Button" parent="MenuButtons" unique_id=506218940]
+custom_minimum_size = Vector2(250, 55)
+layout_mode = 2
+text = "Start Game"
+
+[node name="Settings" type="Button" parent="MenuButtons" unique_id=312773801]
+custom_minimum_size = Vector2(250, 55)
+layout_mode = 2
+text = "Settings"
+
+[node name="Exit" type="Button" parent="MenuButtons" unique_id=1908218325]
+custom_minimum_size = Vector2(250, 55)
+layout_mode = 2
+text = "Exit"

@@ -1,5 +1,5 @@
-
 using Godot;
+using System;
 
 public partial class Player : CharacterBody2D
 {
@@ -7,7 +7,12 @@ public partial class Player : CharacterBody2D
 	public int MaxHealth { get; set; } = 100;
 
 	private int _health;
+	private int _shield = 0;
 
+	public int Shield => _shield;
+
+	public event Action<int, int> ShieldChanged;
+	public event Action<int, int> HealthChanged;
 	public int Health => _health;
 	public float Speed = 300f;
 
@@ -53,6 +58,18 @@ public partial class Player : CharacterBody2D
 
 		Velocity = direction * Speed;
 		MoveAndSlide();
+		
+		for (int i = 0; i < GetSlideCollisionCount(); i++)
+{
+	var collision = GetSlideCollision(i);
+
+	if (collision.GetCollider() is RigidBody2D rigidBody)
+	{
+		rigidBody.ApplyCentralImpulse(
+			-collision.GetNormal() * 15f
+		);
+	}
+}
 
 		Vector2 halfSize = _viewportSize / 2;
 
@@ -84,21 +101,57 @@ public partial class Player : CharacterBody2D
 		}
 	}
 	
-	public void TakeDamage(int amount)
+public void TakeDamage(int amount)
 {
-	_health -= amount;
+	int remainingDamage = amount;
 
-	GD.Print($"Здоровье: {_health}");
+	if (_shield > 0)
+	{
+		int absorbed = Mathf.Min(_shield, remainingDamage);
+
+		_shield -= absorbed;
+		remainingDamage -= absorbed;
+
+		ShieldChanged?.Invoke(_shield, 100);
+	}
+
+	_health -= remainingDamage;
+	_health = Mathf.Max(0, _health);
+
+	HealthChanged?.Invoke(_health, MaxHealth);
+
+	GD.Print($"Здоровье: {_health}, Щит: {_shield}");
 
 	if (_health <= 0)
 		Die();
 }
 
 
+public void Heal(int amount)
+{
+	_health = Mathf.Min(_health + amount, MaxHealth);
+	
+	HealthChanged?.Invoke(_health, MaxHealth);
+
+	GD.Print($"Здоровье: {_health}");
+}
+
+public void AddShield(int amount)
+{
+	_shield = Mathf.Clamp(_shield + amount, 0, 100);
+
+	ShieldChanged?.Invoke(_shield, 100);
+
+	GD.Print($"Щит: {_shield}");
+}
+
 private void Die()
 {
 	GD.Print("Игрок погиб!");
-	CallDeferred(nameof(ReloadScene));
+
+	var main = GetTree().CurrentScene.GetNode<Main>("Main");
+
+	main.SetState(GameState.GameOver);
 }
 
 private void ReloadScene()
