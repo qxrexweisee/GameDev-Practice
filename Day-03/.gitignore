@@ -1,0 +1,23 @@
+# Unreal Engine
+**/Binaries/
+**/Intermediate/
+**/Saved/
+**/DerivedDataCache/
+**/Build/
+
+# Visual Studio
+**/.vs/
+*.sln
+*.suo
+*.user
+*.VC.db
+*.VC.opendb
+*.ipch
+*.vsidx
+
+# Rider
+**/.idea/
+
+# OS
+.DS_Store
+Thumbs.db
