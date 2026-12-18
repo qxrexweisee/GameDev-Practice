@@ -12,6 +12,8 @@ class USpringArmComponent;
 class UCameraComponent;
 class UInputAction;
 class UInputMappingContext;
+class UHeroStats;
+class APaperBullet;
 struct FInputActionValue;
 
 UCLASS()
@@ -21,6 +23,10 @@ class PAPERPRACTICE_API APaperHero : public ACharacter
 
 public:
     APaperHero();
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Stats")
+    TObjectPtr<UHeroStats> Stats;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat")
+    TSubclassOf<APaperBullet> BulletClass;
 
     virtual void Tick(float DeltaSeconds) override;
 

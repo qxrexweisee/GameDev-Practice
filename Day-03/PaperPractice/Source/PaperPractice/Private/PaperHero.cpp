@@ -13,6 +13,8 @@
 #include "InputActionValue.h"
 #include "PaperFlipbook.h"
 #include "PaperFlipbookComponent.h"
+#include "HeroStats.h"
+#include "PaperBullet.h"
 
 APaperHero::APaperHero()
 {
@@ -93,6 +95,45 @@ void APaperHero::OnConstruction(const FTransform& Transform)
 void APaperHero::BeginPlay()
 {
     Super::BeginPlay();
+
+    // Создание объекта статистики персонажа
+    Stats = NewObject<UHeroStats>(
+        this,
+        UHeroStats::StaticClass()
+    );
+
+    if (IsValid(Stats))
+    {
+        UE_LOG(LogTemp, Log,
+            TEXT("HeroStats successfully created! Level: %d, XP: %d"),
+            Stats->Level,
+            Stats->Experience
+        );
+    }
+
+    // Создание актора в игровом мире
+    if (BulletClass)
+    {
+        FActorSpawnParameters Params;
+
+        Params.Owner = this;
+
+        Params.SpawnCollisionHandlingOverride =
+            ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+
+        FTransform SpawnTransform = GetActorTransform();
+
+        APaperBullet* Bullet = GetWorld()->SpawnActor<APaperBullet>(
+            BulletClass,
+            SpawnTransform,
+            Params
+        );
+
+        if (Bullet)
+        {
+            UE_LOG(LogTemp, Log, TEXT("PaperBullet successfully spawned!"));
+        }
+    }
 
     // Подключение системы здоровья
     if (Health)
