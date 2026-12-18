@@ -17,3 +17,7 @@
 # OS
 .DS_Store
 Thumbs.db
+
+# Include packaged Shipping build
+!PaperPractice_Shipping/**/Binaries/
+!PaperPractice_Shipping/**/Binaries/**

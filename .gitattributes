@@ -1,0 +1,2 @@
+Day-04/PaperPractice_Shipping/**/*.exe filter=lfs diff=lfs merge=lfs -text
+Day-04/PaperPractice_Shipping/**/*.ucas filter=lfs diff=lfs merge=lfs -text
