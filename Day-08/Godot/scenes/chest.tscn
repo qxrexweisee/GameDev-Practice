@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b75mpk8wnpcfl"]
+
+[ext_resource type="Texture2D" uid="uid://dtuig0l3g0ok5" path="res://assets/chest.png" id="1_oii8l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oii8l"]
+size = Vector2(48, 48)
+
+[node name="Chest" type="StaticBody2D" unique_id=1991815902]
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1549134434]
+scale = Vector2(3, 3)
+texture = ExtResource("1_oii8l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=794263292]
+shape = SubResource("RectangleShape2D_oii8l")

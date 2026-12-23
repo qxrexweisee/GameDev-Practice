@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bwrtc8dtxwi0o"]
+
+[ext_resource type="Texture2D" uid="uid://dfo1i3d7p2v8t" path="res://assets/Cyclop.png" id="1_f6epi"]
+[ext_resource type="Script" uid="uid://bwglsus83vt4" path="res://scripts/Cyclops.cs" id="1_o6gxg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_snbo3"]
+size = Vector2(48, 48)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f6epi"]
+radius = 60.0
+
+[node name="Cyclops" type="CharacterBody2D" unique_id=1931681498]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_o6gxg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=136904089]
+scale = Vector2(3, 3)
+texture = ExtResource("1_f6epi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=41491970]
+shape = SubResource("RectangleShape2D_snbo3")
+
+[node name="AttackZone" type="Area2D" parent="." unique_id=540597271]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackZone" unique_id=1594129488]
+shape = SubResource("CircleShape2D_f6epi")
