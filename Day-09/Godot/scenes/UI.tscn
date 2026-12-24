@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://d0n56fm40aavr"]
+
+[ext_resource type="Script" uid="uid://dtcthx863nhi" path="res://scripts/UI.cs" id="1_dj8aq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dj8aq"]
+radius = 40.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ro3t7"]
+radius = 40.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5en4g"]
+radius = 40.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ua6yw"]
+radius = 40.0
+
+[node name="UI" type="Control" unique_id=652612398]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -36.0
+offset_right = 64.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dj8aq")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=121110848]
+
+[node name="HP_DP" type="HBoxContainer" parent="CanvasLayer" unique_id=168368105]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 60.0
+offset_bottom = 60.0
+
+[node name="health_label" type="Label" parent="CanvasLayer/HP_DP" unique_id=1079667513]
+layout_mode = 2
+text = "100 HP"
+
+[node name="shield_label" type="Label" parent="CanvasLayer/HP_DP" unique_id=1776511860]
+layout_mode = 2
+text = "0 SH"
+
+[node name="health_bar" type="ProgressBar" parent="CanvasLayer/HP_DP" unique_id=358899206]
+custom_minimum_size = Vector2(140, 16)
+layout_mode = 2
+value = 100.0
+
+[node name="shield_bar" type="ProgressBar" parent="CanvasLayer/HP_DP" unique_id=764270327]
+custom_minimum_size = Vector2(140, 16)
+layout_mode = 2
+
+[node name="Buttons" type="Node2D" parent="CanvasLayer" unique_id=302609925]
+
+[node name="LeftArrow" type="TouchScreenButton" parent="CanvasLayer/Buttons" unique_id=280325481]
+position = Vector2(74, 523)
+shape = SubResource("CircleShape2D_dj8aq")
+action = "move_left"
+
+[node name="RightArrow" type="TouchScreenButton" parent="CanvasLayer/Buttons" unique_id=337130833]
+position = Vector2(190, 523)
+shape = SubResource("CircleShape2D_ro3t7")
+action = "move_right"
+
+[node name="UpArrow" type="TouchScreenButton" parent="CanvasLayer/Buttons" unique_id=419070729]
+position = Vector2(130, 453)
+shape = SubResource("CircleShape2D_5en4g")
+action = "move_up"
+
+[node name="DownArrow" type="TouchScreenButton" parent="CanvasLayer/Buttons" unique_id=539962541]
+position = Vector2(130, 597)
+shape = SubResource("CircleShape2D_ua6yw")
+action = "move_down"

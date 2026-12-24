@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://yy0q7dniclcs"]
+
+[ext_resource type="Script" uid="uid://cy7mu6wjts8lp" path="res://scripts/PickupItem.cs" id="1_i64fm"]
+[ext_resource type="Texture2D" uid="uid://c51xs4pfmq00n" path="res://assets/potion.png" id="1_rwqht"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kahox"]
+
+[node name="Coin" type="Area2D" unique_id=1262953909]
+script = ExtResource("1_i64fm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1533510721]
+scale = Vector2(2, 2)
+texture = ExtResource("1_rwqht")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=703990880]
+shape = SubResource("CircleShape2D_kahox")
